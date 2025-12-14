@@ -12,17 +12,29 @@ public class ProductUI {
     public void menu(Scanner sc) {
         while (true) {
             System.out.println("\n=== GESTION PRODUITS ===");
-            System.out.println("1. Lister burgers");
-            System.out.println("2. Ajouter burger");
-            System.out.println("3. Désactiver produit (archiver)");
+            System.out.println("1. Lister BURGERS");
+            System.out.println("2. Ajouter BURGER");
+            System.out.println("3. Lister DRINKS");
+            System.out.println("4. Ajouter DRINK");
+            System.out.println("5. Lister FRIES");
+            System.out.println("6. Ajouter FRIES");
+            System.out.println("7. Lister COMPLEMENTS");
+            System.out.println("8. Ajouter COMPLEMENT");
+            System.out.println("9. Désactiver produit (archiver)");
             System.out.println("0. Retour");
             System.out.print("Choix: ");
 
             String choix = sc.nextLine().trim();
             switch (choix) {
                 case "1" -> lister("BURGER");
-                case "2" -> ajouterBurger(sc);
-                case "3" -> desactiver(sc);
+                case "2" -> ajouterProduit(sc, "BURGER");
+                case "3" -> lister("DRINK");
+                case "4" -> ajouterProduit(sc, "DRINK");
+                case "5" -> lister("FRIES");
+                case "6" -> ajouterProduit(sc, "FRIES");
+                case "7" -> lister("COMPLEMENT");
+                case "8" -> ajouterProduit(sc, "COMPLEMENT");
+                case "9" -> desactiver(sc);
                 case "0" -> { return; }
                 default -> System.out.println("Choix invalide.");
             }
@@ -36,11 +48,11 @@ public class ProductUI {
         list.forEach(System.out::println);
     }
 
-    private void ajouterBurger(Scanner sc) {
+    private void ajouterProduit(Scanner sc, String type) {
         Product p = new Product();
-        p.setType("BURGER");
+        p.setType(type);
 
-        System.out.print("Nom burger: ");
+        System.out.print("Nom " + type + ": ");
         p.setName(sc.nextLine());
 
         System.out.print("Prix: ");
@@ -51,7 +63,7 @@ public class ProductUI {
         p.setImageUrl(img.isEmpty() ? null : img);
 
         long id = dao.create(p);
-        System.out.println("✅ Burger ajouté id=" + id);
+        System.out.println("✅ " + type + " ajouté id=" + id);
     }
 
     private void desactiver(Scanner sc) {
